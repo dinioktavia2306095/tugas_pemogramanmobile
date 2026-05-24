@@ -22,20 +22,26 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Roboto',
         useMaterial3: true,
       ),
-  
       initialRoute: '/login',
-      routes: {
-        '/login': (context) => const LoginPage(),
-
-        
-      },
+      
+      // Menggunakan satu pintu navigasi menggunakan onGenerateRoute
       onGenerateRoute: (settings) {
+        
+        // 1. Jalur masuk ke Halaman Login (Dipakai di awal & saat Logout)
+        if (settings.name == '/login') {
+          return MaterialPageRoute(
+            builder: (_) => const LoginPage(),
+          );
+        }
+
+        // 2. Jalur masuk ke Halaman Home dengan melempar arguments username
         if (settings.name == '/home') {
           final username = settings.arguments as String? ?? 'Pengguna';
           return MaterialPageRoute(
             builder: (_) => HomePage(username: username),
           );
         }
+        
         return null;
       },
     );
